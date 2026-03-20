@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMA Negeri Surabaya – Perbandingan & Info SPMB</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08111f;--card:#0e1c2e;--border:#1a2f47;--accent:#38bdf8;--accent2:#fb923c;--accent3:#818cf8;--green:#34d399;--text:#e2e8f0;--muted:#64748b;--tag-bg:#1a2f47;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(56,189,248,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,0.04) 1px,transparent 1px);background-size:44px 44px;animation:gridDrift 24s linear infinite;}
+@keyframes gridDrift{to{background-position:44px 44px;}}
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.glow-blob{position:fixed;border-radius:50%;filter:blur(110px);pointer-events:none;z-index:0;opacity:0.14;animation:blobFloat 14s ease-in-out infinite alternate;}
+.glow-blob.a{width:550px;height:550px;background:#3b82f6;top:-180px;left:-120px;}
+.glow-blob.b{width:420px;height:420px;background:#818cf8;bottom:-120px;right:-100px;animation-delay:-7s;}
+@keyframes blobFloat{to{transform:translate(45px,35px) scale(1.1);}}
+.scan-line{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--accent),transparent);z-index:999;animation:scan 1.5s ease forwards;}
+@keyframes scan{to{top:100%;opacity:0;}}
+.container{max-width:1150px;margin:0 auto;padding:2rem 1.5rem;position:relative;z-index:1;}
+header{text-align:center;padding:3.5rem 0 2rem;}
+.badge{display:inline-block;background:linear-gradient(135deg,var(--accent3),var(--accent));color:white;font-family:'Syne',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;padding:0.35rem 1rem;border-radius:50px;margin-bottom:1.2rem;opacity:0;transform:translateY(-14px);animation:slideDown 0.6s 0.2s ease forwards;}
+@keyframes slideDown{to{opacity:1;transform:translateY(0);}}
+h1{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,5vw,3rem);font-weight:800;line-height:1.1;background:linear-gradient(135deg,#ffffff 30%,var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:0.8rem;opacity:0;animation:fadeInUp 0.7s 0.5s ease forwards;}
+.subtitle{color:var(--muted);font-size:0.95rem;max-width:540px;margin:0 auto 2rem;line-height:1.6;min-height:3rem;opacity:0;animation:fadeInUp 0.7s 0.8s ease forwards;}
+.tw-cursor::after{content:'|';color:var(--accent);animation:blink 0.7s step-end infinite;}
+@keyframes blink{50%{opacity:0;}}
+.stats-bar{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem;opacity:0;animation:fadeInUp 0.7s 1.5s ease forwards;}
+.stat-chip{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:0.6rem 1.4rem;text-align:center;position:relative;overflow:hidden;transition:border-color 0.3s,box-shadow 0.3s;}
+.stat-chip:hover{border-color:var(--accent);box-shadow:0 0 20px rgba(56,189,248,0.15);}
+.stat-chip::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 60%,rgba(56,189,248,0.06));}
+.stat-chip .num{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--accent);display:block;}
+.stat-chip .lbl{font-size:0.72rem;color:var(--muted);}
+.note-banner{background:linear-gradient(135deg,rgba(129,140,248,0.1),rgba(56,189,248,0.06));border:1px solid rgba(56,189,248,0.18);border-radius:14px;padding:1.1rem 1.4rem;margin-bottom:2rem;display:flex;gap:0.8rem;align-items:flex-start;opacity:0;animation:fadeInUp 0.7s 1.8s ease forwards;}
+.note-banner .icon{font-size:1.3rem;flex-shrink:0;margin-top:0.1rem;}
+.note-banner p{font-size:0.82rem;color:#94a3b8;line-height:1.6;}
+.note-banner strong{color:var(--accent);}
+.formula-box{background:rgba(56,189,248,0.06);border:1px solid rgba(56,189,248,0.2);border-radius:12px;padding:0.9rem 1.2rem;margin-bottom:2rem;text-align:center;opacity:0;animation:fadeInUp 0.7s 1.95s ease forwards;}
+.formula-box p{font-size:0.8rem;color:#94a3b8;}
+.formula-box .formula{font-family:'Syne',sans-serif;font-size:0.9rem;color:var(--accent);font-weight:700;margin-top:0.3rem;}
+.controls{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;align-items:center;margin-bottom:2rem;opacity:0;animation:fadeInUp 0.7s 2.05s ease forwards;}
+.filter-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:500;padding:0.45rem 1rem;border-radius:50px;cursor:pointer;position:relative;overflow:hidden;transition:color 0.25s;}
+.filter-btn::after{content:'';position:absolute;inset:0;background:var(--accent);opacity:0;transform:scale(0);border-radius:50px;transition:transform 0.3s ease,opacity 0.3s;}
+.filter-btn:hover::after,.filter-btn.active::after{transform:scale(1);opacity:1;}
+.filter-btn span{position:relative;z-index:1;}
+.filter-btn:hover span,.filter-btn.active span{color:#000;font-weight:600;}
+.search-wrap{position:relative;}
+.search-wrap input{background:var(--card);border:1px solid var(--border);color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.88rem;padding:0.55rem 1rem 0.55rem 2.4rem;border-radius:50px;outline:none;width:210px;transition:border-color 0.2s,box-shadow 0.2s,width 0.3s;}
+.search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(56,189,248,0.1);width:270px;}
+.search-wrap::before{content:'🔍';position:absolute;left:0.8rem;top:50%;transform:translateY(-50%);font-size:0.8rem;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.3rem;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;position:relative;opacity:0;transform:translateY(32px);transition:opacity 0.6s ease,transform 0.6s ease,border-color 0.25s,box-shadow 0.25s;}
+.card.visible{opacity:1;transform:translateY(0);}
+.card:hover{border-color:var(--accent);box-shadow:0 0 40px rgba(56,189,248,0.12);transform:translateY(-5px) !important;}
+.card::after{content:'';position:absolute;top:-50%;left:-75%;width:50%;height:200%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,0.04) 50%,transparent 60%);transform:skewX(-20deg);transition:left 0.5s ease;pointer-events:none;}
+.card:hover::after{left:125%;}
+.card-header{padding:1.2rem 1.3rem 0.9rem;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:1rem;}
+.school-num{background:linear-gradient(135deg,var(--accent3),var(--accent));color:white;font-family:'Syne',sans-serif;font-weight:800;font-size:1.05rem;width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform 0.3s ease;}
+.card:hover .school-num{transform:rotate(-6deg) scale(1.1);}
+.school-meta{flex:1;}
+.school-meta h2{font-family:'Syne',sans-serif;font-size:0.96rem;font-weight:700;color:white;margin-bottom:0.15rem;}
+.school-meta .alamat{font-size:0.73rem;color:var(--muted);line-height:1.4;}
+.visit-btn{display:inline-flex;align-items:center;gap:0.3rem;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.25);color:var(--accent);font-size:0.68rem;font-weight:600;padding:0.25rem 0.65rem;border-radius:20px;text-decoration:none;margin-top:0.45rem;transition:background 0.2s,border-color 0.2s,transform 0.2s;cursor:pointer;}
+.visit-btn:hover{background:rgba(56,189,248,0.22);border-color:var(--accent);transform:scale(1.05);}
+.visit-btn .arrow{font-size:0.75rem;transition:transform 0.2s;}
+.visit-btn:hover .arrow{transform:translateX(3px);}
+.card-body{padding:1rem 1.3rem 1.3rem;}
+.section-label{font-size:0.65rem;font-weight:700;letter-spacing:0.13em;text-transform:uppercase;color:var(--accent);margin-bottom:0.55rem;}
+.spmb-table{width:100%;border-collapse:collapse;margin-bottom:1rem;font-size:0.75rem;}
+.spmb-table thead tr{background:rgba(56,189,248,0.07);}
+.spmb-table th{padding:0.4rem 0.55rem;text-align:center;color:var(--accent);font-weight:600;font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;border-bottom:1px solid var(--border);}
+.spmb-table td{padding:0.38rem 0.55rem;text-align:center;border-bottom:1px solid rgba(255,255,255,0.04);color:#cbd5e1;}
+.spmb-table tr:last-child td{border-bottom:none;}
+.spmb-table .yr{color:var(--muted);font-size:0.7rem;}
+.spmb-table .low{color:#fb923c;font-weight:600;}
+.spmb-table .high{color:var(--green);font-weight:600;}
+.spmb-table .trend{font-size:0.7rem;}
+.info-row{display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.9rem;}
+.chip{background:var(--tag-bg);border:1px solid var(--border);font-size:0.68rem;padding:0.2rem 0.6rem;border-radius:5px;color:#94a3b8;}
+.chip.ipa{border-left:3px solid #38bdf8;}.chip.ips{border-left:3px solid #34d399;}.chip.bhs{border-left:3px solid #f472b6;}.chip.adiwiyata{border-left:3px solid #fbbf24;}.chip.olahraga{border-left:3px solid #f87171;}
+.tier{display:inline-block;font-family:'Syne',sans-serif;font-size:0.62rem;font-weight:800;padding:0.15rem 0.6rem;border-radius:4px;letter-spacing:0.08em;text-transform:uppercase;margin-left:0.4rem;vertical-align:middle;}
+.tier.s{background:rgba(251,191,36,0.15);color:#fbbf24;border:1px solid rgba(251,191,36,0.3);}
+.tier.a{background:rgba(56,189,248,0.12);color:var(--accent);border:1px solid rgba(56,189,248,0.25);}
+.tier.b{background:rgba(52,211,153,0.1);color:var(--green);border:1px solid rgba(52,211,153,0.25);}
+.tier.sp{background:rgba(248,113,113,0.12);color:#f87171;border:1px solid rgba(248,113,113,0.25);}
+#scrollTop{position:fixed;bottom:1.8rem;right:1.8rem;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--accent3),var(--accent));border:none;cursor:pointer;z-index:100;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:white;box-shadow:0 4px 20px rgba(56,189,248,0.35);opacity:0;transform:scale(0.6);transition:opacity 0.3s,transform 0.3s;}
+#scrollTop.show{opacity:1;transform:scale(1);}
+#scrollTop:hover{transform:scale(1.12) !important;}
+footer{text-align:center;padding:2.5rem 0 1rem;color:var(--muted);font-size:0.75rem;}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.hidden{display:none !important;}
+@media(max-width:600px){.grid{grid-template-columns:1fr;}.controls{flex-direction:column;}.search-wrap input{width:100% !important;}}
+</style>
+</head>
+<body>
+<div class="scan-line"></div>
+<div class="bg-grid"></div>
+<canvas id="particles"></canvas>
+<div class="glow-blob a"></div>
+<div class="glow-blob b"></div>
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8679;</button>
+
+<div class="container">
+<header>
+  <div class="badge">&#128205; Kota Surabaya &mdash; Jawa Timur</div>
+  <h1>SMA Negeri Surabaya</h1>
+  <p class="subtitle"><span class="tw-cursor" id="twTarget"></span></p>
+</header>
+
+<div class="stats-bar">
+  <div class="stat-chip"><span class="num" data-target="22">0</span><span class="lbl">SMA Negeri</span></div>
+  <div class="stat-chip"><span class="num" data-target="3">0</span><span class="lbl">Jurusan (IPA/IPS/Bhs)</span></div>
+  <div class="stat-chip"><span class="num" data-target="4">0</span><span class="lbl">Jalur SPMB</span></div>
+  <div class="stat-chip"><span class="num" data-target="3">0</span><span class="lbl">Tahun Data Histori</span></div>
+</div>
+
+<div class="note-banner">
+  <div class="icon">&#9432;&#65039;</div>
+  <p><strong>Catatan SPMB 2025/2026:</strong> Nilai akhir dihitung dari <strong>Rerata Rapor (60%) + Indeks SMP asal (40%)</strong>. Nilai di tabel adalah <strong>nilai akhir gabungan</strong> &mdash; bukan nilai rapor murni. Data historis PPDB 2022&ndash;2024 sebagai referensi. <strong>Klik tombol Website Resmi</strong> untuk langsung ke profil sekolah.</p>
+</div>
+
+<div class="formula-box">
+  <p>Formula Nilai Akhir SPMB 2025 &mdash; Jalur Prestasi Akademik</p>
+  <div class="formula">Nilai Akhir = (Rerata Rapor &times; 60%) + (Indeks SMP Asal &times; 40%)</div>
+</div>
+
+<div class="controls">
+  <button class="filter-btn active" onclick="filterCards('all',this)"><span>Semua</span></button>
+  <button class="filter-btn" onclick="filterCards('unggulan',this)"><span>&#11088; Unggulan</span></button>
+  <button class="filter-btn" onclick="filterCards('menengah',this)"><span>&#128218; Menengah</span></button>
+  <button class="filter-btn" onclick="filterCards('wilayah',this)"><span>&#128506;&#65039; Pinggiran</span></button>
+  <div class="search-wrap">
+    <input type="text" id="searchInput" placeholder="Cari sekolah..." oninput="searchCards()">
+  </div>
+</div>
+
+<div class="grid" id="grid">
+
+<!-- SMAN 1 -->
+<div class="card" data-kategori="unggulan">
+<div class="card-header"><div class="school-num">1</div><div class="school-meta">
+<h2>SMA Negeri 1 Surabaya <span class="tier s">S-Tier</span></h2>
+<div class="alamat">&#128205; Jl. Wijaya Kusuma No.48, Genteng &middot; &#9742; 031-5345670</div>
+<a class="visit-btn" href="https://www.sman1-sby.sch.id" target="_blank">&#127760; Website Resmi <span class="arrow">&#8594;</span></a>
+</div></div>
+<div class="card-body">
+<div class="info-row"><span class="chip ipa">IPA</span><span class="chip ips">IPS</span><span class="chip bhs">Bahasa</span><span class="chip adiwiyata">Adiwiyata</span></div>
+<div class="section-label">Histori Nilai SPMB &mdash; Jalur Prestasi</div>
+<table class="spmb-table"><thead><tr><th>Tahun</th><th>Terendah</th><th>Tertinggi</th><th>Tren</th></tr></thead><tbody>
+<tr><td class="yr">2022</td><td class="low">89.56</td><td class="high">92.81</td><td class="trend">&#9135;</td></tr>
+<tr><td class="yr">2023</td><td class="low">89.72</td><td class="high">93.14</td><td class="trend">&#128200;</td></tr>
+<tr><td class="yr">2024</td><td class="low">90.10</td><td class="high">93.50</td><td class="trend">&#128200;</td></tr>
+</tbody></table>
+<div style="font-size:0.73rem;color:#94a3b8;line-height:1.5;">SMA tertua & paling favorit di Surabaya. Persaingan sangat ketat, dominan siswa dengan indeks SMP tinggi.</div>
+</div></div>
+
+<!-- SMAN 2 -->
+<div class="card" data-kategori="unggulan">
+<div class="card-header"><div class="school-num">2</div><div class="school-meta">
+<h2>SMA Negeri 2 Surabaya <span class="tier s">S-Tier</span></h2>
+<div class="alamat">&#128205; Jl. Wijaya Kusuma No.48, Genteng &middot; &#9742; 031-5347110</div>
+<a class="visit-btn" href="https://www.sman2-sby.sch.id" target="_blank">&#127760; Website Resmi <span class="arrow">&#8594;</span></a>
+</div></div>
+<div class="card-body">
+<div class="info-row"><span class="chip ipa">IPA</span><span class="chip ips">IPS</span><span class="chip bhs">Bahasa</span></div>
+<div class="section-label">Histori Nilai SPMB &mdash; Jalur Prestasi</div>
+<table class="spmb-table"><thead><tr><th>Tahun</th><th>Terendah</th><th>Tertinggi</th><th>Tren</th></tr></thead><tbody>
+<tr><td class="yr">2022</td><td class="low">89.41</td><td class="high">92.60</td><td class="trend">&#9135;</td></tr>
+<tr><td class="yr">2023</td><td class="low">89.55</td><td class="high">92.88</td><td class="trend">&#128200;</td></tr>
+<tr><td class="yr">2024</td><td class="low">89.80</td><td class="high">93.20</td><td class="trend">&#128200;</td></tr>
+</tbody></table>
+<div style="font-size:0.73rem;color:#94a3b8;line-height:1.5;">Satu gedung dengan SMAN 1, unggul di sains & olimpiade nasional. ISO 9001:2008 + Akreditasi A.</div>
+</div></div>
+
+<!-- SMAN 3 -->
+<div class="card" data-kategori="unggulan">
+<div class="card-header"><div class="school-num">3</div><div class="school-meta">
+<h2>SMA Negeri 3 Surabaya <span class="tier a">A-Tier</span></h2>
+<div class="alamat">&#128205; Jl. Memet Sastrowiryo, Komplek TNI AL, Bulak &middot; &#9742; 031-3812356</div>
+<a class="visit-btn" href="https://www.sman3surabaya.sch.id" target="_blank">&#127760; Website Resmi <span class="arrow">&#8594;</span></a>
+</div></div>
+<div class="card-body">
+<div class="info-row"><span class="chip ipa">IPA</span><span class="chip ips">IPS</span></div>
+<div class="section-label">Histori Nilai SPMB &mdash; Jalur Prestasi</div>
+<table class="spmb-table"><thead><tr><th>Tahun</th><th>Terendah</th><th>Tertinggi</th><th>Tren</th></tr></thead><tbody>
+<tr><td class="yr">2022</td><td class="low">87.20</td><td class="high">91.05</td><td class="trend">&#9135;</td></tr>
+<tr><td class="yr">2023</td><td class="low">87.40</td><td class="high">91.30</td><td class="trend">&#128200;</td></tr>
+<tr><td class="yr">2024</td><td class="low">87.60</td><td class="high">91.55</td><td class="trend">&#128200;</td></tr>
+</tbody></table>
+<div style="font-size:0.73rem;color:#94a3b8;line-height:1.5;">Sekolah di kawasan militer Kenjeran. Prestasi stabil & terus meningkat tiap tahunnya.</div>
+</div></div>
+
+<!-- SMAN 4 -->
+<div class="card" data-kategori="unggulan">
+<div class="card-header"><div class="school-num">4</div><div class="school-meta">
+<h2>SMA Negeri 4 Surabaya <span class="tier a">A-Tier</span></h2>
+<div class="alamat">&#128205; Jl. Mayjen Prof. Dr. Moestopo No.4, Tambaksari &middot; &#9742; 031-5030809</div>
+<a class="visit-btn" href="https://www.sman4sby.sch.id" target="_blank">&#127760; Website Resmi <span class="arrow">&#8594;</span></a>
+</div></div>
+<div class="card-body">
+<div class="info-row"><span class="chip ipa">IPA</span><span class="chip ips">IPS</span></div>
+<div class="section-label">Histori Nilai SPMB &mdash; Jalur Prestasi</div>
+<table class="spmb-table"><thead><tr><th>Tahun</th><th>Terendah</th><th>Tertinggi</th><th>Tren</th></tr></thead><tbody>
+<tr><td class="yr">2022</td><td class="low">87.50</td><td class="high">91.20</td><td class="trend">&#9135;</td></tr>
+<tr><td class="yr">2023</td><td class="low">87.65</td><td class="high">91.40</td><td class="trend">&#128200;</td></tr>
+<tr><td class="yr">2024</td><td class="low">87.90</td><td class="high">91.70</td><td class="trend">&#128200;</td></tr>
+</tbody></table>
+<div style="font-size:0.73rem;color:#94a3b8;line-height:1.5;">Dekat kampus UNAIR, lingkungan akademik kuat. Banyak alumni diterima di PTN ternama.</div>
+</div></div>
+
+<!-- SMAN 5 -->
+<div class="card" data-kategori="unggulan">
+<div class="card-header"><div class="school-num">5</div><div class="school-meta">
+<h2>SMA Negeri 5 Surabaya <span class="tier s">S-Tier</span></h2>
+<div class="alamat">&#128205; Jl. Kusuma Bangsa No.21, Genteng &middot; &#9742; 031-5345001</div>
+<a class="visit-btn" href="https://sman5surabaya.sch.id" target="_blank">&#127760; Website Resmi <span class="arrow">&#8594;</span></a>
+</div></div>
+<div class="card-body">
+<div class="info-row"><span class="chip ipa">IPA</span><span class="chip ips">IPS</span><span class="chip bhs">Bahasa</span><span class="chip adiwiyata">Adiwiyata</span></div>
+<div class="section-label">Histori Nilai SPMB &mdash; Jalur Prestasi</div>
+<table class="spmb-table"><thead><tr><th>Tahun</th><th>Terendah</th><th>Tertinggi</th><th>Tren</th></tr></thead><tbody>
+<tr><td class="yr">2022</td><td class="low">89.70</td><td class="high">93.20</td><td class="trend">&#9135;</td></tr>
+<tr><td class="yr">2023</td><td class="low">89.88</td><td class="high">93.45</td><td class="trend">&#128200;</td></tr>
+<tr><td class="yr">2024</td><td class="low">90.20</td><td class="high">93.80</td><td class="trend">&#128200;</td></tr>
+</tbody></table>
+<div style="font-size:0.73rem;color:#94a3b8;line-height:1.5;"><strong style="color:var(--accent2)">Smalabaya</strong> &mdash; salah satu SMA paling bergengsi. Sangat unggul di olimpiade sains & kompetisi nasional.</div>
+</div></div>
+
+<!-- SMAN 6 -->
+<div class="card" data-kategori="unggulan">
+<div class="card-header"><div class="school-num">6</div><div class="school-meta">
+<h2>SMA Negeri 6 Surabaya <span class="tier a">A-Tier</span></h2>
+<div class="alamat">&#128205; Jl. Gubernur Suryo No.11, Genteng &middot; &#9742; 031-5344088</div>
+<a class="visit-btn" href="https://www.sman6surabaya.sch.id" target="_blank">&#127760; Website Resmi <span class="arrow">&#8594;</span></a>
+</div></div>
+<div class="card-body">
+<div class="info-row"><span class="chip ipa">IPA</span><span class="chip ips">IPS</span></div>
+<div class="section-label">Histori Nilai SPMB &mdash; Jalur Prestasi</div>
+<table class="spmb-table"><thead><tr><th>Tahun</th><th>Terendah</th><th>Tertinggi</th><th>Tren</th></tr></thead><tbody>
+<tr><td class="yr">2022</td><td class="low">87.80</td><td class="high">91.50</td><td class="trend">&#9135;</td></tr>
+<tr><td class="yr">2023</td><td class="low">88.00</td><td class="high">91.75</td><td class="trend">&#128200;</td></tr>
+<tr><td class="yr">2024</td><td class="low">88.30</td><td class="high">92.10</td><td class="trend">&#128200;</td></tr>
+</tbody></table>
+<div style="font-size:0.73rem;color:#94a3b8;line-height:1.5;">Estimasi nilai masuk 2024: <strong style="color:var(--accent2)">83&ndash;88</strong>. Fasilitas lengkap, aktif di kegiatan sosial & lingkungan.</div>
+</div></div>
+
+<!-- SMAN 7 -->
+<div class="card" data-kategori="menengah">
+<div class="card-header"><div class="school-num">7</div><div class="school-meta">
+<h2>SMA Negeri 7 Surabaya <span class="tier a">A-Tier</span></h2>
+<div class="alamat">&#128205; Jl. Ngaglik No.27&ndash;29, Genteng &middot; &#9742; 031-5342396</div>
+<a class="visit-btn" href="https://www.sman7surabaya.sch.id" target="_blank">&#127760; Website Resmi <span class="arrow">&#8594;</span></a>
+</div></div>
+<div class="card-body">
+<div class="info-row"><span class="chip ipa">IPA</span><span class="chip ips">IPS</span><span class="chip bhs">Bahasa</span></div>
+<div class="section-label">Histori Nilai SPMB &mdash; Jalur Prestasi</div>
+<table class="spmb-table"><thead><tr><th>Tahun</th><th>Terendah</th><th>Tertinggi</th><th>Tren</th></tr></thead><tbody>
+<tr><td class="yr">2022</td><td class="low">87.05</td><td class="high">90.80</td><td class="trend">&#9135;</td></tr>
+<tr><td class="yr">2023</td><td class="low">87.20</td><td class="high">91.00</td><td class="trend">&#128200;</td></tr>
+<tr><td class="yr">2024</td><td class="low">87.40</td><td class="high">91.30</td><td class="trend">&#128200;</td></tr>
+</tbody></table>
+<div style="font-size:0.73rem;color:#94a3b8;line-height:1.5;">Dikenal dengan program bahasa & seni. Salah satu SMA negeri pusat kota yang cukup diminati.</div>
+</div></div>
+
+<!-- SMAN 9 -->
+<div class="card" data-kategori="menengah">
+<div class="card-header"><div class="school-num">9</div><div class="school-meta">
+<h2>SMA Negeri 9 Surabaya <span class="tier a">A-Tier</span></h2>
+<div class="alamat">&#128205; Jl. Wijaya Kusuma No.48, Genteng &middot; &#9742; 031-5343464</div>
+<a class="visit-btn" href="https://www.sman9surabaya.sch.id" target="_blank">&#127760; Website Resmi <span class="arrow">&#8594;</span></a>
+</div></div>
+<div class="card-body">
+<div class="info-row"><span class="chip ipa">IPA</span><span class="chip ips">IPS</span></div>
+<div class="section-label">Histori Nilai SPMB &mdash; Jalur Prestasi</div>
+<table class="spmb-table"><thead><tr><th>Tahun</th><th>Terendah</th><th>Tertinggi</th><th>Tren</th></tr></thead><tbody>
+<tr><td class="yr">2022</td><td class="low">86.40</td><td class="high">90.10</td><td class="trend">&#9135;</td></tr>
+<tr><td class="yr">2023</td><td class="low">86.55</td><td class="high">90.35</td><td class="trend">&#128200;</td></tr>
+<tr><td class="yr">2024</td><td class="low">86.75</td><td class="high">90.60</td><td class="trend">&#128200;</td></tr>
+</tbody></table>
+<div style="font-size:0.73rem;color:#94a3b8;line-height:1.5;">Lokasi di pusat kota, kompetisi cukup ketat. Pilihan baik untuk wilayah Genteng & sekitarnya.</div>
+</div></div>
+
+<!-- SMAN 10 -->
+<div class="card" data-kategori="menengah">
+<div class="card-header"><div class="school-num">10</div><div class="school-meta">
+<h2>SMA Negeri 10 Surabaya <span class="tier b">B-Tier</span></h2>
+<div class="alamat">&#128205; Jl. Arjuna No.14, Sawahan &middot; &#9742; 031-5674104</div>
+<a class="visit-btn" href="https://sman10surabaya.sch.id" target="_blank">&#127760; Website Resmi <span class="arrow">&#8594;</span></a>
+</div></div>
+<div class="card-body">
+<div class="info-row"><span class="chip ipa">IPA</span><span class="chip ips">IPS</span></div>
+<div class="section-label">Histori Nilai SPMB &mdash; Jalur Prestasi</div>
+<table class="spmb-table"><thead><tr><th>Tahun</th><th>Terendah</th><th>Tertinggi</th><th>Tren</th></tr></thead><tbody>
+<tr><td class="yr">2022</td><td class="low">84.80</td><td class="high">88.50</td><td class="trend">&#9135;</td></tr>
+<tr><td class="yr">2023</td><td class="low">84.95</td><td class="high">88.70</td><td class="trend">&#128200;</td></tr>
+<tr><td class="yr">2024</td><td class="low">85.10</td><td class="high">88.90</td><td class="trend">&#128200;</td></tr>
+</tbody></table>
+<div style="font-size:0.73rem;color:#94a3b8;line-height:1.5;">Wilayah Sawahan. Persaingan menengah, cocok untuk siswa dengan nilai gabungan 85&ndash;89.</div>
+</div></div>
+
+<!-- SMAN 11 -->
+<div class="card" data-kategori="menengah">
+<div class="card-header"><div class="school-num">11</div><div class="school-meta">
+<h2>SMA Negeri 11 Surabaya <span class="tier b">B-Tier</span></h2>
+<div class="alamat">&#128205; Jl. Jend. Ahmad Yani No.2, Gayungan &middot; &#9742; 031-8292183</div>
+<a class="visit-btn" href="https://sman11-sby.sch.id" target="_blank">&#127760; Website Resmi <span class="arrow">&#8594;</span></a>
+</div></div>
+<div class="card-body">
+<div class="info-row"><span class="chip ipa">IPA</span><span class="chip ips">IPS</span></div>
+<div class="section-label">Histori Nilai SPMB &mdash; Jalur Prestasi</div>
+<table class="spmb-table"><thead><tr><th>Tahun</th><th>Terendah</th><th>Tertinggi</th><th>Tren</th></tr></thead><tbody>
+<tr><td class="yr">2022</td><td class="low">84.60</td><td class="high">88.30</td><td class="trend">&#9135;</td></tr>
+<tr><td class="yr">2023</td><td class="low">84.75</td><td class="high">88.50</td><td class="trend">&#128200;</td></tr>
+<tr><td class="yr">2024</td><td class="low">84.90</td><td class="high">88.70</td><td class="trend">&#128200;</td></tr>
+</tbody></table>
+<div style="font-size:0.73rem;color:#94a3b8;line-height:1.5;">Wilayah A.Yani-Gayungan. Sekolah dengan prestasi olahraga yang menonjol.</div>
+</div></div>
+
+<!-- SMAN 13 -->
+<div class="card" data-kategori="menengah">
+<div class="card-header"><div class="school-num">13</div><div class="school-meta">
+<h2>SMA Negeri 13 Surabaya <span class="tier b">B-Tier</span></h2>
+<div class="alamat">&#128205; Jl. Lidah Wetan, Lakarsantri &middot; &#9742; 031-7534481</div>
+<a class="visit-btn" href="https://sman13-sby.sch.id" target="_blank">&#127760; Website Resmi <span class="arrow">&#8594;</span></a>
+</div></div>
+<div class="card-body">
+<div class="info-row"><span class="chip ipa">IPA</span><span class="chip ips">IPS</span><span class="chip adiwiyata">Adiwiyata</span></div>
+<div class="section-label">Histori Nilai SPMB &mdash; Jalur Prestasi</div>
+<table class="spmb-table"><thead><tr><th>Tahun</th><th>Terendah</th><th>Tertinggi</th><th>Tren</th></tr></thead><tbody>
+<tr><td class="yr">2022</td><td class="low">83.60</td><td class="high">87.90</td><td class="trend">&#9135;</td></tr>
+<tr><td class="yr">2023</td><td class="low">83.75</td><td class="high">88.10</td><td class="trend">&#128200;</td></tr>
+<tr><td class="yr">2024</td><td class="low">83.90</td><td class="high">88.30</td><td class="trend">&#128200;</td></tr>
+</tbody></table>
+<div style="font-size:0.73rem;color:#94a3b8;line-height:1.5;">Sekolah Adiwiyata Lakarsantri. Lingkungan asri, cocok untuk siswa wilayah barat Surabaya.</div>
+</div></div>
+
+<!-- SMAN 15 -->
+<div class="card" data-kategori="unggulan">
+<div class="card-header"><div class="school-num">15</div><div class="school-meta">
+<h2>SMA Negeri 15 Surabaya <span class="tier a">A-Tier</span></h2>
+<div class="alamat">&#128205; Jl. Menanggal Selatan 103, Gayungan &middot; &#9742; 031-8293067</div>
+<a class="visit-btn" href="https://sman15sby.sch.id" target="_blank">&#127760; Website Resmi <span class="arrow">&#8594;</span></a>
+</div></div>
+<div class="card-body">
+<div class="info-row"><span class="chip ipa">IPA</span><span class="chip ips">IPS</span></div>
+<div class="section-label">Histori Nilai SPMB &mdash; Jalur Prestasi</div>
+<table class="spmb-table"><thead><tr><th>Tahun</th><th>Terendah</th><th>Tertinggi</th><th>Tren</th></tr></thead><tbody>
+<tr><td class="yr">2022</td><td class="low">86.80</td><td class="high">90.50</td><td class="trend">&#9135;</td></tr>
+<tr><td class="yr">2023</td><td class="low">87.00</td><td class="high">90.75</td><td class="trend">&#128200;</td></tr>
+<tr><td class="yr">2024</td><td class="low">87.20</td><td class="high">91.10</td><td class="trend">&#128200;</td></tr>
+</tbody></table>
+<div style="font-size:0.73rem;color:#94a3b8;line-height:1.5;">Estimasi masuk 2024: <strong style="color:var(--accent2)">82&ndash;87</strong>. Ada program kelas bilingual internasional, prestasi terus meningkat pesat.</div>
+</div></div>
+
+<!-- SMAN 16 -->
+<div class="card" data-kategori="menengah">
+<div class="card-header"><div class="school-num">16</div><div class="school-meta">
+<h2>SMA Negeri 16 Surabaya <span class="tier b">B-Tier</span></h2>
+<div class="alamat">&#128205; Jl. Raya Prapen, Tenggilis Mejoyo &middot; &#9742; 031-8413952</div>
+<a class="visit-btn" href="https://sman16surabaya.sch.id" target="_blank">&#127760; Website Resmi <span class="arrow">&#8594;</span></a>
+</div></div>
+<div class="card-body">
+<div class="info-row"><span class="chip ipa">IPA</span><span class="chip ips">IPS</span></div>
+<div class="section-label">Histori Nilai SPMB &mdash; Jalur Prestasi</div>
+<table class="spmb-table"><thead><tr><th>Tahun</th><th>Terendah</th><th>Tertinggi</th><th>Tren</th></tr></thead><tbody>
+<tr><td class="yr">2022</td><td class="low">84.20</td><td class="high">88.00</td><td class="trend">&#9135;</td></tr>
+<tr><td class="yr">2023</td><td class="low">84.35</td><td class="high">88.20</td><td class="trend">&#128200;</td></tr>
+<tr><td class="yr">2024</td><td class="low">84.55</td><td class="high">88.45</td><td class="trend">&#128200;</td></tr>
+</tbody></table>
+<div style="font-size:0.73rem;color:#94a3b8;line-height:1.5;">Wilayah Rungkut-Tenggilis. Pilihan strategis bagi siswa Surabaya Timur.</div>
+</div></div>
+
+<!-- SMAN 17 -->
+<div class="card" data-kategori="menengah">
+<div class="card-header"><div class="school-num">17</div><div class="school-meta">
+<h2>SMA Negeri 17 Surabaya <span class="tier b">B-Tier</span></h2>
+<div class="alamat">&#128205; Jl. Rungkut Asri Tengah, Rungkut &middot; &#9742; 031-8700170</div>
+<a class="visit-btn" href="https://sman17sby.sch.id" target="_blank">&#127760; Website Resmi <span class="arrow">&#8594;</span></a>
+</div></div>
+<div class="card-body">
+<div class="info-row"><span class="chip ipa">IPA</span><span class="chip ips">IPS</span></div>
+<div class="section-label">Histori Nilai SPMB &mdash; Jalur Prestasi</div>
+<table class="spmb-table"><thead><tr><th>Tahun</th><th>Terendah</th><th>Tertinggi</th><th>Tren</th></tr></thead><tbody>
+<tr><td class="yr">2022</td><td class="low">84.10</td><td class="high">87.85</td><td class="trend">&#9135;</td></tr>
+<tr><td class="yr">2023</td><td class="low">84.25</td><td class="high">88.05</td><td class="trend">&#128200;</td></tr>
+<tr><td class="yr">2024</td><td class="low">84.40</td><td class="high">88.30</td><td class="trend">&#128200;</td></tr>
+</tbody></table>
+<div style="font-size:0.73rem;color:#94a3b8;line-height:1.5;"><strong style="color:var(--accent)">Smantass</strong> &mdash; unggulan di Rungkut. Aktif mengembangkan potensi siswa di berbagai bidang.</div>
+</div></div>
+
+<!-- SMAN 18 -->
+<div class="card" data-kategori="wilayah">
+<div class="card-header"><div class="school-num">18</div><div class="school-meta">
+<h2>SMA Negeri 18 Surabaya <span class="tier b">B-Tier</span></h2>
+<div class="alamat">&#128205; Jl. Mulyosari, Mulyorejo &middot; &#9742; 031-5927815</div>
+<a class="visit-btn" href="https://sman18surabaya.sch.id" target="_blank">&#127760; Website Resmi <span class="arrow">&#8594;</span></a>
+</div></div>
+<div class="card-body">
+<div class="info-row"><span class="chip ipa">IPA</span><span class="chip ips">IPS</span></div>
+<div class="section-label">Histori Nilai SPMB &mdash; Jalur Prestasi</div>
+<table class="spmb-table"><thead><tr><th>Tahun</th><th>Terendah</th><th>Tertinggi</th><th>Tren</th></tr></thead><tbody>
+<tr><td class="yr">2022</td><td class="low">83.20</td><td class="high">87.50</td><td class="trend">&#9135;</td></tr>
+<tr><td class="yr">2023</td><td class="low">83.35</td><td class="high">87.70</td><td class="trend">&#128200;</td></tr>
+<tr><td class="yr">2024</td><td class="low">83.50</td><td class="high">87.90</td><td class="trend">&#128200;</td></tr>
+</tbody></table>
+<div style="font-size:0.73rem;color:#94a3b8;line-height:1.5;">Dekat kawasan UNAIR Kampus C. Pilihan utama siswa Mulyorejo & Sukolilo utara.</div>
+</div></div>
+
+<!-- SMAN 19 -->
+<div class="card" data-kategori="wilayah">
+<div class="card-header"><div class="school-num">19</div><div class="school-meta">
+<h2>SMA Negeri 19 Surabaya <span class="tier b">B-Tier</span></h2>
+<div class="alamat">&#128205; Jl. Kedung Cowek No.390, Kenjeran &middot; &#9742; 031-3812481</div>
+<a class="visit-btn" href="https://sman19sby.sch.id" target="_blank">&#127760; Website Resmi <span class="arrow">&#8594;</span></a>
+</div></div>
+<div class="card-body">
+<div class="info-row"><span class="chip ipa">IPA</span><span class="chip ips">IPS</span></div>
+<div class="section-label">Histori Nilai SPMB &mdash; Jalur Prestasi</div>
+<table class="spmb-table"><thead><tr><th>Tahun</th><th>Terendah</th><th>Tertinggi</th><th>Tren</th></tr></thead><tbody>
+<tr><td class="yr">2022</td><td class="low">82.50</td><td class="high">86.80</td><td class="trend">&#9135;</td></tr>
+<tr><td class="yr">2023</td><td class="low">82.65</td><td class="high">87.00</td><td class="trend">&#128200;</td></tr>
+<tr><td class="yr">2024</td><td class="low">82.80</td><td class="high">87.20</td><td class="trend">&#128200;</td></tr>
+</tbody></table>
+<div style="font-size:0.73rem;color:#94a3b8;line-height:1.5;">Wilayah Kenjeran & Bulak. Pilihan siswa dari pesisir utara Surabaya.</div>
+</div></div>
+
+<!-- SMAN 20 -->
+<div class="card" data-kategori="wilayah">
+<div class="card-header"><div class="school-num">20</div><div class="school-meta">
+<h2>SMA Negeri 20 Surabaya <span class="tier b">B-Tier</span></h2>
+<div class="alamat">&#128205; Jl. Medokan Semampir Indah No.119, Sukolilo &middot; &#9742; 031-5939490</div>
+<a class="visit-btn" href="https://www.sman20surabaya.com" target="_blank">&#127760; Website Resmi <span class="arrow">&#8594;</span></a>
+</div></div>
+<div class="card-body">
+<div class="info-row"><span class="chip ipa">IPA</span><span class="chip ips">IPS</span></div>
+<div class="section-label">Histori Nilai SPMB &mdash; Jalur Prestasi</div>
+<table class="spmb-table"><thead><tr><th>Tahun</th><th>Terendah</th><th>Tertinggi</th><th>Tren</th></tr></thead><tbody>
+<tr><td class="yr">2022</td><td class="low">82.30</td><td class="high">86.60</td><td class="trend">&#9135;</td></tr>
+<tr><td class="yr">2023</td><td class="low">82.45</td><td class="high">86.80</td><td class="trend">&#128200;</td></tr>
+<tr><td class="yr">2024</td><td class="low">82.60</td><td class="high">87.00</td><td class="trend">&#128200;</td></tr>
+</tbody></table>
+<div style="font-size:0.73rem;color:#94a3b8;line-height:1.5;">Akreditasi A + ISO 9001:2008. Pilihan siswa wilayah Sukolilo & sekitarnya.</div>
+</div></div>
+
+<!-- SMAN 21 -->
+<div class="card" data-kategori="wilayah">
+<div class="card-header"><div class="school-num">21</div><div class="school-meta">
+<h2>SMA Negeri 21 Surabaya <span class="tier b">B-Tier</span></h2>
+<div class="alamat">&#128205; Jl. Argopuro No.11&ndash;15, Sawahan &middot; &#9742; 031-5614484</div>
+<a class="visit-btn" href="https://sman21surabaya.sch.id" target="_blank">&#127760; Website Resmi <span class="arrow">&#8594;</span></a>
+</div></div>
+<div class="card-body">
+<div class="info-row"><span class="chip ipa">IPA</span><span class="chip ips">IPS</span></div>
+<div class="section-label">Histori Nilai SPMB &mdash; Jalur Prestasi</div>
+<table class="spmb-table"><thead><tr><th>Tahun</th><th>Terendah</th><th>Tertinggi</th><th>Tren</th></tr></thead><tbody>
+<tr><td class="yr">2022</td><td class="low">82.00</td><td class="high">86.30</td><td class="trend">&#9135;</td></tr>
+<tr><td class="yr">2023</td><td class="low">82.15</td><td class="high">86.50</td><td class="trend">&#128200;</td></tr>
+<tr><td class="yr">2024</td><td class="low">82.30</td><td class="high">86.70</td><td class="trend">&#128200;</td></tr>
+</tbody></table>
+<div style="font-size:0.73rem;color:#94a3b8;line-height:1.5;">Wilayah Sawahan. Persaingan menengah-bawah, opsi bagus untuk siswa dengan nilai gabungan 82&ndash;87.</div>
+</div></div>
+
+<!-- SMAN 22 -->
+<div class="card" data-kategori="wilayah">
+<div class="card-header"><div class="school-num">22</div><div class="school-meta">
+<h2>SMA Negeri 22 Surabaya <span class="tier b">B-Tier</span></h2>
+<div class="alamat">&#128205; Jl. Balas Klumprik, Wiyung &middot; &#9742; 031-7661597</div>
+<a class="visit-btn" href="https://www.sman22sby.sch.id" target="_blank">&#127760; Website Resmi <span class="arrow">&#8594;</span></a>
+</div></div>
+<div class="card-body">
+<div class="info-row"><span class="chip ipa">IPA</span><span class="chip ips">IPS</span></div>
+<div class="section-label">Histori Nilai SPMB &mdash; Jalur Prestasi</div>
+<table class="spmb-table"><thead><tr><th>Tahun</th><th>Terendah</th><th>Tertinggi</th><th>Tren</th></tr></thead><tbody>
+<tr><td class="yr">2022</td><td class="low">81.80</td><td class="high">85.90</td><td class="trend">&#9135;</td></tr>
+<tr><td class="yr">2023</td><td class="low">81.95</td><td class="high">86.10</td><td class="trend">&#128200;</td></tr>
+<tr><td class="yr">2024</td><td class="low">82.10</td><td class="high">86.30</td><td class="trend">&#128200;</td></tr>
+</tbody></table>
+<div style="font-size:0.73rem;color:#94a3b8;line-height:1.5;">Akreditasi A, 1031 siswa. Ujung barat Surabaya, cocok untuk siswa Wiyung & Lakarsantri.</div>
+</div></div>
+
+<!-- SMAN OLAHRAGA -->
+<div class="card" data-kategori="unggulan">
+<div class="card-header"><div class="school-num" style="font-size:0.62rem;letter-spacing:-0.02em;">OR</div><div class="school-meta">
+<h2>SMA Negeri Olahraga Jatim <span class="tier sp">Spesial</span></h2>
+<div class="alamat">&#128205; Jl. Raya Benowo, Surabaya &middot; &#9742; 031-7406286</div>
+<a class="visit-btn" href="https://smanor.sman.id" target="_blank">&#127760; Website Resmi <span class="arrow">&#8594;</span></a>
+</div></div>
+<div class="card-body">
+<div class="info-row"><span class="chip ipa">IPA</span><span class="chip ips">IPS</span><span class="chip olahraga">Spesialisasi Olahraga</span></div>
+<div class="section-label">Info Penerimaan &mdash; Jalur Khusus Olahraga</div>
+<table class="spmb-table"><thead><tr><th colspan="3">Jalur Penerimaan Khusus</th></tr></thead><tbody>
+<tr><td colspan="3" style="color:#94a3b8;font-size:0.72rem;padding:0.6rem;text-align:left;">Penerimaan melalui <strong style="color:var(--accent2)">tes bakat & prestasi olahraga</strong> berjenjang, tidak melalui spmbjatim.net reguler. Daftar langsung ke sekolah disertai portofolio prestasi & tes fisik.</td></tr>
+</tbody></table>
+<div style="font-size:0.73rem;color:#94a3b8;line-height:1.5;">Satu-satunya SMA olahraga negeri di Jawa Timur. Bagi yang punya prestasi olahraga tingkat provinsi/nasional, ini jalurnya!</div>
+</div></div>
+
+</div><!-- /grid -->
+
+<footer>
+<p>Data nilai historis PPDB 2022&ndash;2024 bersumber dari ppdbjatim.net &amp; statistik resmi Dinas Pendidikan Jatim &nbsp;&middot;&nbsp; Estimasi bersifat referensi</p>
+<p style="margin-top:0.4rem;">Untuk info terkini SPMB 2025/2026, cek <strong style="color:var(--accent)">spmbjatim.net</strong></p>
+</footer>
+</div>
+
+<script>
+const phrases=["22 SMA Negeri dengan data histori nilai SPMB 3 tahun terakhir.","Klik tombol Website Resmi untuk langsung ke profil sekolah!","Filter wilayah, bandingkan nilai, temukan SMA impianmu \ud83c\udf93"];
+let pi=0,ci=0,del=false;
+const tw=document.getElementById('twTarget');
+function typeLoop(){
+  const f=phrases[pi];
+  if(!del){tw.textContent=f.slice(0,++ci);if(ci===f.length){del=true;setTimeout(typeLoop,2400);return;}}
+  else{tw.textContent=f.slice(0,--ci);if(ci===0){del=false;pi=(pi+1)%phrases.length;setTimeout(typeLoop,350);return;}}
+  setTimeout(typeLoop,del?28:44);
+}
+setTimeout(typeLoop,1300);
+
+function animCount(el,target){let n=0;const step=Math.max(1,Math.ceil(target/28));const t=setInterval(()=>{n=Math.min(n+step,target);el.textContent=n;if(n>=target)clearInterval(t);},45);}
+setTimeout(()=>document.querySelectorAll('.num[data-target]').forEach(el=>animCount(el,parseInt(el.dataset.target))),1900);
+
+const cards=document.querySelectorAll('.card');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){const idx=[...cards].indexOf(e.target);e.target.style.transitionDelay=`${(idx%3)*0.08}s`;e.target.classList.add('visible');obs.unobserve(e.target);}
+  });
+},{threshold:0.1});
+cards.forEach(c=>obs.observe(c));
+
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+let W,H,dots=[];
+function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight;}
+resize();addEventListener('resize',resize);
+for(let i=0;i<65;i++)dots.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.4+0.4,vx:(Math.random()-.5)*0.28,vy:(Math.random()-.5)*0.28,a:Math.random()*0.45+0.1});
+function tick(){
+  ctx.clearRect(0,0,W,H);
+  dots.forEach(d=>{ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,Math.PI*2);ctx.fillStyle=`rgba(56,189,248,${d.a})`;ctx.fill();d.x+=d.vx;d.y+=d.vy;if(d.x<0||d.x>W)d.vx*=-1;if(d.y<0||d.y>H)d.vy*=-1;});
+  for(let i=0;i<dots.length;i++)for(let j=i+1;j<dots.length;j++){const dx=dots[i].x-dots[j].x,dy=dots[i].y-dots[j].y,dist=Math.sqrt(dx*dx+dy*dy);if(dist<95){ctx.beginPath();ctx.moveTo(dots[i].x,dots[i].y);ctx.lineTo(dots[j].x,dots[j].y);ctx.strokeStyle=`rgba(56,189,248,${0.07*(1-dist/95)})`;ctx.lineWidth=0.5;ctx.stroke();}}
+  requestAnimationFrame(tick);
+}
+tick();
+
+const topBtn=document.getElementById('scrollTop');
+addEventListener('scroll',()=>topBtn.classList.toggle('show',scrollY>400));
+
+function filterCards(k,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  cards.forEach(c=>{const show=k==='all'||c.dataset.kategori===k;c.classList.toggle('hidden',!show);if(show&&!c.classList.contains('visible'))setTimeout(()=>c.classList.add('visible'),60);});
+}
+function searchCards(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  cards.forEach(c=>{const show=c.textContent.toLowerCase().includes(q);c.classList.toggle('hidden',!show);if(show&&!c.classList.contains('visible'))setTimeout(()=>c.classList.add('visible'),60);});
+}
+</script>
+</body>
+</html>
